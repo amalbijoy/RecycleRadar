@@ -12,9 +12,10 @@ The current application uses **sample data only**. It does not connect to a live
 
 - Search facilities by name
 - Filter by material type
-- Filter by a predefined search radius
+- Filter by search radius (1–50 km, supports decimals, or blank for any distance)
+- Filter by amenities (Open 24/7, Free Service, Free Parking, Handicap Accessible)
 - Display hours, contact details, accepted materials, amenities, and sample ratings
-- Facility detail panel
+- Keyboard-accessible facility cards and closeable detail panel
 - Responsive browser layout
 - Recycling guidance and quick tips
 - Fixed simulated New York City location display
@@ -39,6 +40,16 @@ Then open:
 
 ```text
 http://localhost:8000/RecycleRadar.html
+```
+
+You can also open the accompanying presentation deck (`RecycleRadar-PPT.html`), which supports arrow keys, `PageUp`/`PageDown`, `Space`, `Home`, and `End` navigation.
+
+## Verification
+
+Run the dependency-free checks with Node.js:
+
+```bash
+node --test tests/verify_app.mjs
 ```
 
 ## Roadmap
