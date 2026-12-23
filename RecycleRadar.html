@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #4c51bf 0%, #5a3d8a 100%);
             color: #333;
             line-height: 1.6;
             min-height: 100vh;
@@ -34,7 +34,7 @@
         }
 
         h1 {
-            color: #667eea;
+            color: #4c51bf;
             margin-bottom: 10px;
             display: flex;
             align-items: center;
@@ -42,7 +42,7 @@
         }
 
         .subtitle {
-            color: #666;
+            color: #555;
             font-size: 14px;
         }
 
@@ -62,7 +62,7 @@
         }
 
         .controls h2 {
-            color: #667eea;
+            color: #4c51bf;
             margin-bottom: 15px;
             font-size: 18px;
         }
@@ -89,18 +89,41 @@
             transition: border-color 0.3s;
         }
 
-        input[type="text"]:focus,
-        input[type="number"]:focus,
-        select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        input[type="text"]:focus-visible,
+        input[type="number"]:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #4c51bf;
+            outline-offset: 2px;
+            border-color: #4c51bf;
         }
 
-        button {
+        input[aria-invalid="true"] {
+            border-color: #b71c1c;
+        }
+
+        .field-hint {
+            display: block;
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .field-error {
+            display: block;
+            font-size: 12px;
+            color: #b71c1c;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .field-error[hidden] {
+            display: none;
+        }
+
+        .btn-primary {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #4c51bf 0%, #5a3d8a 100%);
             color: white;
             border: none;
             border-radius: 5px;
@@ -110,13 +133,19 @@
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
-        button:hover {
+        .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(76, 81, 191, 0.4);
         }
 
-        button:active {
+        .btn-primary:active {
             transform: translateY(0);
+        }
+
+        button:focus-visible,
+        input[type="checkbox"]:focus-visible {
+            outline: 3px solid #4c51bf;
+            outline-offset: 2px;
         }
 
         .map-container {
@@ -136,7 +165,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #999;
+            text-align: center;
+            padding: 20px;
+            color: #4a4a4a;
             font-style: italic;
         }
 
@@ -144,28 +175,44 @@
             margin-top: 20px;
         }
 
-        .results-container h3 {
-            color: #667eea;
+        .results-container h2 {
+            color: #4c51bf;
             margin-bottom: 15px;
+            font-size: 18px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .results-container h2.is-error {
+            color: #b71c1c;
         }
 
         .result-card {
+            display: block;
+            width: 100%;
+            text-align: left;
+            font: inherit;
+            color: inherit;
             background: #f9f9f9;
             padding: 15px;
             margin-bottom: 10px;
+            border: none;
             border-radius: 8px;
-            border-left: 4px solid #667eea;
+            border-left: 4px solid #4c51bf;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
 
         .result-card:hover {
             background: #f0f0f0;
             transform: translateX(5px);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card[aria-pressed="true"] {
+            background: #eef0ff;
+            border-left-color: #3730a3;
         }
 
         .result-card-title {
@@ -176,7 +223,7 @@
 
         .result-card-info {
             font-size: 13px;
-            color: #666;
+            color: #555;
             margin: 5px 0;
         }
 
@@ -188,11 +235,15 @@
         }
 
         .material-tag {
-            background: #667eea;
+            background: #4c51bf;
             color: white;
             padding: 3px 8px;
             border-radius: 12px;
             font-size: 12px;
+        }
+
+        .amenity-tag {
+            background: #2e7d32;
         }
 
         .sidebar-section {
@@ -200,12 +251,31 @@
             padding: 15px;
             background: #f5f5f5;
             border-radius: 8px;
+            border: none;
         }
 
-        .sidebar-section h3 {
-            color: #667eea;
+        .sidebar-section h3,
+        .sidebar-section legend {
+            color: #4c51bf;
             font-size: 14px;
+            font-weight: 700;
             margin-bottom: 10px;
+        }
+
+        .sidebar-section legend {
+            float: left;
+            width: 100%;
+            padding: 0;
+        }
+
+        .sidebar-section legend + .checkbox-group {
+            clear: both;
+        }
+
+        .quick-tips {
+            margin-left: 15px;
+            font-size: 13px;
+            color: #555;
         }
 
         .checkbox-group {
@@ -218,9 +288,12 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            min-height: 24px;
         }
 
         .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
             cursor: pointer;
         }
 
@@ -242,9 +315,35 @@
             display: block;
         }
 
-        .info-panel h3 {
-            color: #667eea;
+        .info-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
             margin-bottom: 15px;
+        }
+
+        .info-panel h2 {
+            color: #4c51bf;
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .panel-close {
+            width: auto;
+            padding: 6px 14px;
+            min-height: 32px;
+            background: #eef0ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .panel-close:hover {
+            background: #e0e7ff;
         }
 
         .info-item {
@@ -259,7 +358,7 @@
 
         .info-label {
             font-weight: 600;
-            color: #667eea;
+            color: #4c51bf;
             font-size: 13px;
         }
 
@@ -274,20 +373,20 @@
             border-radius: 5px;
             margin-bottom: 15px;
             font-size: 13px;
-            color: #1976d2;
+            color: #0d47a1;
         }
 
         .loading {
             text-align: center;
             padding: 20px;
-            color: #667eea;
+            color: #4c51bf;
         }
 
         .spinner {
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid #667eea;
+            border: 3px solid #4c51bf;
             border-top: 3px solid transparent;
             border-radius: 50%;
             animation: spin 1s linear infinite;
@@ -295,6 +394,16 @@
 
         @keyframes spin {
             to { transform: rotate(360deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         @media (max-width: 768px) {
@@ -323,12 +432,12 @@
         .stat-value {
             font-size: 24px;
             font-weight: 700;
-            color: #667eea;
+            color: #4c51bf;
         }
 
         .stat-label {
             font-size: 12px;
-            color: #666;
+            color: #555;
         }
 
         .emoji {
@@ -340,92 +449,101 @@
 <body>
     <div class="container">
         <header>
-            <h1><span class="emoji">♻️</span>RecycleRadar</h1>
+            <h1><span class="emoji" aria-hidden="true">♻️</span>RecycleRadar</h1>
             <p class="subtitle">Discover nearby recycling centers and eco-friendly disposal options</p>
         </header>
 
-        <div class="main-content">
-            <!-- Controls Sidebar -->
-            <div class="controls">
-                <h2>🔍 Search & Filter</h2>
+        <main>
+            <div class="main-content">
+                <!-- Controls Sidebar -->
+                <aside class="controls" aria-label="Search and filter controls">
+                    <h2><span aria-hidden="true">🔍</span> Search &amp; Filter</h2>
 
-                <div class="form-group">
-                    <label for="search">Facility Name</label>
-                    <input type="text" id="search" placeholder="Search by name...">
-                </div>
-
-                <div class="form-group">
-                    <label for="radius">Search Radius (km)</label>
-                    <input type="number" id="radius" min="1" max="50" value="5">
-                </div>
-
-                <div class="form-group">
-                    <label for="material">Material Type</label>
-                    <select id="material">
-                        <option value="">All Materials</option>
-                        <option value="plastic">♻️ Plastic</option>
-                        <option value="metal">🔩 Metal</option>
-                        <option value="paper">📄 Paper & Cardboard</option>
-                        <option value="glass">🥃 Glass</option>
-                        <option value="electronic">💻 Electronic Waste</option>
-                        <option value="organic">🌱 Organic/Compost</option>
-                    </select>
-                </div>
-
-                <button onclick="searchRecyclingCenters()">Apply Filters</button>
-
-                <div class="sidebar-section">
-                    <h3>Amenities</h3>
-                    <div class="checkbox-group">
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="amen-open247" value="24/7">
-                            <label for="amen-open247">Open 24/7</label>
+                    <form id="filterForm" novalidate>
+                        <div class="form-group">
+                            <label for="search">Facility Name</label>
+                            <input type="text" id="search" name="search" placeholder="Search by name...">
                         </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="amen-free" value="free">
-                            <label for="amen-free">Free Service</label>
+
+                        <div class="form-group">
+                            <label for="radius">Search Radius (km)</label>
+                            <span id="radiusHint" class="field-hint">1–50 km (leave blank for any distance)</span>
+                            <input type="number" id="radius" name="radius" min="1" max="50" step="any" value="5" aria-describedby="radiusHint">
+                            <span id="radiusError" class="field-error" hidden></span>
                         </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="amen-parking" value="parking">
-                            <label for="amen-parking">Free Parking</label>
+
+                        <div class="form-group">
+                            <label for="material">Material Type</label>
+                            <select id="material" name="material">
+                                <option value="">All Materials</option>
+                                <option value="plastic">Plastic</option>
+                                <option value="metal">Metal</option>
+                                <option value="paper">Paper &amp; Cardboard</option>
+                                <option value="glass">Glass</option>
+                                <option value="electronic">Electronic Waste</option>
+                                <option value="organic">Organic/Compost</option>
+                            </select>
                         </div>
-                        <div class="checkbox-item">
-                            <input type="checkbox" id="amen-disabled" value="disabled">
-                            <label for="amen-disabled">Handicap Accessible</label>
+
+                        <button type="submit" class="btn-primary">Apply Filters</button>
+
+                        <fieldset class="sidebar-section">
+                            <legend>Amenities</legend>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amen-open247" name="amenities" value="24/7">
+                                    <label for="amen-open247">Open 24/7</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amen-free" name="amenities" value="free">
+                                    <label for="amen-free">Free Service</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amen-parking" name="amenities" value="parking">
+                                    <label for="amen-parking">Free Parking</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amen-disabled" name="amenities" value="disabled">
+                                    <label for="amen-disabled">Handicap Accessible</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+
+                    <div class="sidebar-section">
+                        <h3><span aria-hidden="true">🌱</span> Quick Tips</h3>
+                        <ul class="quick-tips">
+                            <li>Clean items before recycling</li>
+                            <li>Separate materials by type</li>
+                            <li>Check facility hours online</li>
+                            <li>Call ahead for large items</li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Map and Results -->
+                <div>
+                    <div class="map-container">
+                        <div id="map">
+                            <span><span aria-hidden="true">📍</span> Map placeholder — simulated New York City locations (no live map connected)</span>
+                        </div>
+                        <div class="results-container">
+                            <h2 id="resultCount" aria-live="polite" aria-atomic="true"><span aria-hidden="true">📌</span> No results yet. Apply filters to see nearby centers.</h2>
+                            <div id="results"></div>
                         </div>
                     </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <h3>🌱 Quick Tips</h3>
-                    <ul style="margin-left: 15px; font-size: 13px; color: #666;">
-                        <li>Clean items before recycling</li>
-                        <li>Separate materials by type</li>
-                        <li>Check facility hours online</li>
-                        <li>Call ahead for large items</li>
-                    </ul>
                 </div>
             </div>
 
-            <!-- Map and Results -->
-            <div>
-                <div class="map-container">
-                    <div id="map">
-                        📍 Interactive Map - Recycling Centers Near You
-                    </div>
-                    <div class="results-container">
-                        <h3 id="resultCount">📌 No results yet. Apply filters to see nearby centers.</h3>
-                        <div id="results"></div>
-                    </div>
+            <!-- Info Panel -->
+            <section class="info-panel" id="infoPanel" aria-labelledby="panelTitle" hidden>
+                <div class="info-panel-header">
+                    <h2 id="panelTitle" tabindex="-1">Facility Details</h2>
+                    <button type="button" class="panel-close" id="closePanelBtn" aria-label="Close facility details">Close</button>
                 </div>
-            </div>
-        </div>
-
-        <!-- Info Panel -->
-        <div class="info-panel" id="infoPanel">
-            <h3 id="panelTitle">Facility Details</h3>
-            <div id="panelContent"></div>
-        </div>
+                <div id="panelContent"></div>
+            </section>
+        </main>
     </div>
 
     <script>
@@ -485,107 +603,312 @@
             }
         ];
 
+        let selectedCenterId = null;
+        let lastTriggerButton = null;
+
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             console.log('RecycleRadar initialized');
             displayLocationStatus();
+
+            const filterForm = document.getElementById('filterForm');
+            if (filterForm) {
+                filterForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    searchRecyclingCenters();
+                });
+            }
+
+            const closePanelBtn = document.getElementById('closePanelBtn');
+            if (closePanelBtn) {
+                closePanelBtn.addEventListener('click', function() {
+                    hideCenterDetails(true);
+                });
+            }
+
+            const infoPanel = document.getElementById('infoPanel');
+            if (infoPanel) {
+                infoPanel.addEventListener('keydown', function(event) {
+                    if (event.key === 'Escape') {
+                        hideCenterDetails(true);
+                    }
+                });
+            }
         });
 
         function displayLocationStatus() {
             const controls = document.querySelector('.controls');
+            if (!controls || controls.querySelector('.location-status')) return;
             const statusDiv = document.createElement('div');
             statusDiv.className = 'location-status';
-            statusDiv.innerHTML = '📍 Using simulated location: New York City (40.7128°N, 74.0060°W)';
+            statusDiv.appendChild(createEmojiSpan('📍'));
+            statusDiv.appendChild(document.createTextNode(' Using simulated location: New York City (40.7128°N, 74.0060°W)'));
             controls.insertBefore(statusDiv, controls.firstChild);
         }
 
-        function searchRecyclingCenters() {
-            const searchTerm = document.getElementById('search').value.toLowerCase();
-            const materialFilter = document.getElementById('material').value;
-            const radiusFilter = parseInt(document.getElementById('radius').value);
+        function createEmojiSpan(emoji) {
+            const span = document.createElement('span');
+            span.setAttribute('aria-hidden', 'true');
+            span.textContent = emoji;
+            return span;
+        }
 
-            let results = recyclingCenters.filter(center => {
-                const matchesName = center.name.toLowerCase().includes(searchTerm) || searchTerm === '';
-                const matchesMaterial = materialFilter === '' || center.materials.includes(materialFilter);
+        function setResultCount(emoji, message, isError = false) {
+            const countDiv = document.getElementById('resultCount');
+            if (!countDiv) return;
+            countDiv.classList.toggle('is-error', isError);
+            countDiv.replaceChildren(
+                createEmojiSpan(emoji),
+                document.createTextNode(` ${message}`)
+            );
+        }
+
+        function clearRadiusError(radiusInput) {
+            if (!radiusInput) return;
+            radiusInput.removeAttribute('aria-invalid');
+            radiusInput.setAttribute('aria-describedby', 'radiusHint');
+            const radiusError = document.getElementById('radiusError');
+            if (radiusError) {
+                radiusError.textContent = '';
+                radiusError.hidden = true;
+            }
+        }
+
+        function showRadiusError(radiusInput, message) {
+            if (radiusInput) {
+                radiusInput.setAttribute('aria-invalid', 'true');
+                radiusInput.setAttribute('aria-describedby', 'radiusHint radiusError');
+            }
+            const radiusError = document.getElementById('radiusError');
+            if (radiusError) {
+                radiusError.textContent = message;
+                radiusError.hidden = false;
+            }
+        }
+
+        function searchRecyclingCenters() {
+            const searchInput = document.getElementById('search');
+            const materialInput = document.getElementById('material');
+            const radiusInput = document.getElementById('radius');
+            const resultsDiv = document.getElementById('results');
+
+            if (!searchInput || !materialInput || !radiusInput || !resultsDiv) return;
+
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            const materialFilter = materialInput.value;
+            const radiusRaw = radiusInput.value.trim();
+
+            let radiusFilter = Infinity;
+            if (radiusRaw !== '') {
+                const parsedRadius = Number(radiusRaw);
+                if (!Number.isFinite(parsedRadius) || parsedRadius < 1 || parsedRadius > 50) {
+                    const errorMessage = 'Please enter a search radius between 1 and 50 km.';
+                    showRadiusError(radiusInput, errorMessage);
+                    resultsDiv.replaceChildren();
+                    hideCenterDetails(false);
+                    setResultCount('⚠️', errorMessage, true);
+                    return;
+                }
+                radiusFilter = parsedRadius;
+            }
+            clearRadiusError(radiusInput);
+
+            const selectedAmenities = Array.from(
+                document.querySelectorAll('.checkbox-group input[type="checkbox"]:checked')
+            ).map(checkbox => checkbox.value);
+
+            const results = recyclingCenters.filter(center => {
+                const matchesName = searchTerm === '' || center.name.toLowerCase().includes(searchTerm);
+                const matchesMaterial = materialFilter === '' || (Array.isArray(center.materials) && center.materials.includes(materialFilter));
                 const matchesRadius = center.distance <= radiusFilter;
-                
-                return matchesName && matchesMaterial && matchesRadius;
+                const matchesAmenities = selectedAmenities.every(
+                    amenity => Array.isArray(center.amenities) && center.amenities.includes(amenity)
+                );
+
+                return matchesName && matchesMaterial && matchesRadius && matchesAmenities;
             });
+
+            if (selectedCenterId !== null && !results.some(center => center.id === selectedCenterId)) {
+                hideCenterDetails(false);
+            }
 
             displayResults(results);
         }
 
+        function createTag(text, emoji, extraClass = '') {
+            const tag = document.createElement('span');
+            tag.className = extraClass ? `material-tag ${extraClass}` : 'material-tag';
+            tag.appendChild(createEmojiSpan(emoji));
+            tag.appendChild(document.createTextNode(` ${text}`));
+            return tag;
+        }
+
+        function createInfoLine(emoji, text) {
+            const line = document.createElement('div');
+            line.className = 'result-card-info';
+            line.appendChild(createEmojiSpan(emoji));
+            line.appendChild(document.createTextNode(` ${text}`));
+            return line;
+        }
+
         function displayResults(results) {
             const resultsDiv = document.getElementById('results');
-            const countDiv = document.getElementById('resultCount');
+            if (!resultsDiv) return;
 
             if (results.length === 0) {
-                resultsDiv.innerHTML = '';
-                countDiv.innerHTML = '📌 No recycling centers found matching your criteria.';
+                resultsDiv.replaceChildren();
+                setResultCount('📌', 'No recycling centers found matching your criteria.');
                 return;
             }
 
-            countDiv.innerHTML = `📌 Found ${results.length} recycling center${results.length !== 1 ? 's' : ''}`;
+            setResultCount('📌', `Found ${results.length} recycling center${results.length !== 1 ? 's' : ''}`);
 
-            resultsDiv.innerHTML = results.map(center => `
-                <div class="result-card" onclick="showCenterDetails(${center.id})">
-                    <div class="result-card-title">${center.name}</div>
-                    <div class="result-card-info">📍 ${center.address}</div>
-                    <div class="result-card-info">📏 ${center.distance} km away</div>
-                    <div class="result-card-info">⭐ Rating: ${center.rating}/5</div>
-                    <div class="materials">
-                        ${center.materials.map(m => `<span class="material-tag">${getMaterialEmoji(m)} ${capitalizeFirst(m)}</span>`).join('')}
-                    </div>
-                </div>
-            `).join('');
+            const fragment = document.createDocumentFragment();
+            results.forEach(center => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'result-card';
+                card.dataset.centerId = String(center.id);
+                card.setAttribute('aria-controls', 'infoPanel');
+                card.setAttribute('aria-pressed', String(selectedCenterId === center.id));
+                card.addEventListener('click', () => showCenterDetails(center.id, card));
+
+                const title = document.createElement('div');
+                title.className = 'result-card-title';
+                title.textContent = center.name;
+
+                const materialsDiv = document.createElement('div');
+                materialsDiv.className = 'materials';
+                const materials = Array.isArray(center.materials) ? center.materials : [];
+                materials.forEach(material => {
+                    materialsDiv.appendChild(createTag(capitalizeFirst(material), getMaterialEmoji(material)));
+                });
+
+                card.append(
+                    title,
+                    createInfoLine('📍', center.address),
+                    createInfoLine('📏', `${center.distance} km away`),
+                    createInfoLine('⭐', `Rating: ${center.rating}/5`),
+                    materialsDiv
+                );
+                fragment.appendChild(card);
+            });
+
+            resultsDiv.replaceChildren(fragment);
         }
 
-        function showCenterDetails(centerId) {
+        function createInfoItem(emoji, labelText, valueNode) {
+            const item = document.createElement('div');
+            item.className = 'info-item';
+
+            const label = document.createElement('div');
+            label.className = 'info-label';
+            label.appendChild(createEmojiSpan(emoji));
+            label.appendChild(document.createTextNode(` ${labelText}`));
+
+            item.append(label, valueNode);
+            return item;
+        }
+
+        function createInfoValue(text) {
+            const value = document.createElement('div');
+            value.className = 'info-value';
+            value.textContent = text;
+            return value;
+        }
+
+        function updateCardSelectionState() {
+            document.querySelectorAll('.result-card').forEach(card => {
+                const isSelected = selectedCenterId !== null && card.dataset.centerId === String(selectedCenterId);
+                card.setAttribute('aria-pressed', String(isSelected));
+            });
+        }
+
+        function showCenterDetails(centerId, triggerEl = null) {
             const center = recyclingCenters.find(c => c.id === centerId);
             if (!center) return;
 
             const panel = document.getElementById('infoPanel');
             const title = document.getElementById('panelTitle');
             const content = document.getElementById('panelContent');
+            if (!panel || !title || !content) return;
+
+            selectedCenterId = center.id;
+            lastTriggerButton = triggerEl || document.querySelector(`.result-card[data-center-id="${center.id}"]`);
+            updateCardSelectionState();
 
             title.textContent = center.name;
-            content.innerHTML = `
-                <div class="info-item">
-                    <div class="info-label">📍 ADDRESS</div>
-                    <div class="info-value">${center.address}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">📞 PHONE</div>
-                    <div class="info-value">${center.phone}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">⏰ HOURS</div>
-                    <div class="info-value">${center.hours}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">♻️ ACCEPTED MATERIALS</div>
-                    <div class="materials" style="margin-top: 8px;">
-                        ${center.materials.map(m => `<span class="material-tag">${getMaterialEmoji(m)} ${capitalizeFirst(m)}</span>`).join('')}
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">🎁 AMENITIES</div>
-                    <div class="materials" style="margin-top: 8px;">
-                        ${center.amenities.map(a => `<span class="material-tag" style="background: #4caf50;">${getAmenityEmoji(a)} ${capitalizeFirst(a)}</span>`).join('')}
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">⭐ RATING</div>
-                    <div class="info-value">${'★'.repeat(Math.floor(center.rating))} (${center.rating}/5)</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">📏 DISTANCE</div>
-                    <div class="info-value">${center.distance} km away</div>
-                </div>
-            `;
 
+            const materials = Array.isArray(center.materials) ? center.materials : [];
+            let materialsNode;
+            if (materials.length > 0) {
+                materialsNode = document.createElement('div');
+                materialsNode.className = 'materials';
+                materialsNode.style.marginTop = '8px';
+                materials.forEach(material => {
+                    materialsNode.appendChild(createTag(capitalizeFirst(material), getMaterialEmoji(material)));
+                });
+            } else {
+                materialsNode = createInfoValue('None listed');
+            }
+
+            const amenities = Array.isArray(center.amenities) ? center.amenities : [];
+            let amenitiesNode;
+            if (amenities.length > 0) {
+                amenitiesNode = document.createElement('div');
+                amenitiesNode.className = 'materials';
+                amenitiesNode.style.marginTop = '8px';
+                amenities.forEach(amenity => {
+                    amenitiesNode.appendChild(createTag(getAmenityLabel(amenity), getAmenityEmoji(amenity), 'amenity-tag'));
+                });
+            } else {
+                amenitiesNode = createInfoValue('None listed');
+            }
+
+            const ratingNumber = Number(center.rating);
+            const filledStars = Number.isFinite(ratingNumber)
+                ? Math.max(0, Math.min(5, Math.floor(ratingNumber)))
+                : 0;
+            const ratingValue = document.createElement('div');
+            ratingValue.className = 'info-value';
+            const starsSpan = document.createElement('span');
+            starsSpan.setAttribute('aria-hidden', 'true');
+            starsSpan.textContent = '★'.repeat(filledStars) + '☆'.repeat(5 - filledStars);
+            ratingValue.append(starsSpan, document.createTextNode(` (${center.rating}/5)`));
+
+            content.replaceChildren(
+                createInfoItem('📍', 'ADDRESS', createInfoValue(center.address)),
+                createInfoItem('📞', 'PHONE', createInfoValue(center.phone)),
+                createInfoItem('⏰', 'HOURS', createInfoValue(center.hours)),
+                createInfoItem('♻️', 'ACCEPTED MATERIALS', materialsNode),
+                createInfoItem('🎁', 'AMENITIES', amenitiesNode),
+                createInfoItem('⭐', 'RATING', ratingValue),
+                createInfoItem('📏', 'DISTANCE', createInfoValue(`${center.distance} km away`))
+            );
+
+            panel.hidden = false;
             panel.classList.add('active');
-            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (typeof title.focus === 'function') {
+                title.focus();
+            }
+            if (typeof panel.scrollIntoView === 'function') {
+                const prefersReducedMotion = typeof window.matchMedia === 'function' &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                panel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+            }
+        }
+
+        function hideCenterDetails(restoreFocus = false) {
+            const panel = document.getElementById('infoPanel');
+            selectedCenterId = null;
+            updateCardSelectionState();
+            if (panel) {
+                panel.classList.remove('active');
+                panel.hidden = true;
+            }
+            if (restoreFocus && lastTriggerButton && lastTriggerButton.isConnected && typeof lastTriggerButton.focus === 'function') {
+                lastTriggerButton.focus();
+            }
         }
 
         function getMaterialEmoji(material) {
@@ -610,7 +933,18 @@
             return emojis[amenity] || '✓';
         }
 
+        function getAmenityLabel(amenity) {
+            const labels = {
+                '24/7': 'Open 24/7',
+                'free': 'Free Service',
+                'parking': 'Free Parking',
+                'disabled': 'Handicap Accessible'
+            };
+            return labels[amenity] || capitalizeFirst(amenity);
+        }
+
         function capitalizeFirst(str) {
+            if (typeof str !== 'string' || str.length === 0) return '';
             return str.charAt(0).toUpperCase() + str.slice(1);
         }
     </script>

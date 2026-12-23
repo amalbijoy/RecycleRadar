@@ -27,8 +27,8 @@
             width: 100%;
             height: 100%;
             display: none;
-            padding: 60px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 84px 60px 104px;
+            background: linear-gradient(135deg, #4c51bf 0%, #5a3d8a 100%);
             color: white;
             overflow-y: auto;
             animation: slideIn 0.5s ease-in-out;
@@ -37,7 +37,15 @@
         .slide.active {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
+        }
+
+        .slide.active > :first-child {
+            margin-top: auto;
+        }
+
+        .slide.active > :last-child {
+            margin-bottom: auto;
         }
 
         @keyframes slideIn {
@@ -82,13 +90,26 @@
         }
 
         .code-block {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.35);
             padding: 20px;
             border-radius: 10px;
             font-family: 'Courier New', monospace;
             font-size: 0.9em;
             overflow-x: auto;
             margin: 15px 0;
+            white-space: pre;
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
         }
 
         .control-buttons {
@@ -103,8 +124,9 @@
 
         button {
             padding: 12px 30px;
+            min-height: 44px;
             background: white;
-            color: #667eea;
+            color: #4338ca;
             border: none;
             border-radius: 25px;
             cursor: pointer;
@@ -114,20 +136,33 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
-        button:hover {
+        button:hover:not([aria-disabled="true"]) {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         }
 
+        button[aria-disabled="true"] {
+            background: #e2e8f0;
+            color: #475569;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #fde047;
+            outline-offset: 3px;
+        }
+
         .slide-counter {
             position: fixed;
-            top: 30px;
-            right: 30px;
+            top: 24px;
+            right: 24px;
             color: white;
             font-size: 18px;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 8px 18px;
             border-radius: 25px;
+            z-index: 100;
         }
 
         .feature-box {
@@ -155,63 +190,96 @@
             font-size: 1.5em;
             margin-right: 10px;
         }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 72px 24px 104px;
+            }
+
+            .slide-title {
+                font-size: 2.2em;
+            }
+
+            .slide-subtitle {
+                font-size: 1.3em;
+            }
+
+            .slide-content {
+                font-size: 1.05em;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slide {
+                animation: none;
+            }
+
+            button {
+                transition: none;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="presentation">
+    <main class="presentation">
         <!-- Slide 1: Title Slide -->
-        <div class="slide active">
-            <h1 class="slide-title">♻️ RecycleRadar</h1>
+        <section class="slide active" aria-roledescription="slide" aria-label="Slide 1 of 14">
+            <h1 class="slide-title"><span aria-hidden="true">♻️</span> RecycleRadar</h1>
             <h2 class="slide-subtitle">Location-Based Recycling Center Finder</h2>
             <div class="slide-content">
                 <p style="font-size: 1.2em; margin-top: 40px;">Front-End Web Development Laboratory (ACSE04)</p>
                 <p style="font-size: 1.2em;">Institute of Aeronautical Engineering, Hyderabad</p>
-                <p style="font-size: 1.1em; opacity: 0.8; margin-top: 40px;">Presented as a comprehensive solution to environmental sustainability challenges</p>
+                <p style="font-size: 1.1em; opacity: 0.92; margin-top: 40px;">Presented as a comprehensive solution to environmental sustainability challenges</p>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 2: Problem Statement -->
-        <div class="slide">
-            <h1 class="slide-title">🌍 The Problem</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🌍</span> The Problem</h1>
             <div class="slide-content">
                 <div class="feature-box">
-                    <p><span class="emoji">📍</span><strong>Information Fragmentation</strong><br>Recycling facility information scattered across multiple sources</p>
+                    <p><span class="emoji" aria-hidden="true">📍</span><strong>Information Fragmentation</strong><br>Recycling facility information scattered across multiple sources</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">⏰</span><strong>Time-Consuming Searches</strong><br>Users spend excessive time finding appropriate recycling options</p>
+                    <p><span class="emoji" aria-hidden="true">⏰</span><strong>Time-Consuming Searches</strong><br>Users spend excessive time finding appropriate recycling options</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">🤔</span><strong>Material Uncertainty</strong><br>Confusion about which facilities accept specific materials</p>
+                    <p><span class="emoji" aria-hidden="true">🤔</span><strong>Material Uncertainty</strong><br>Confusion about which facilities accept specific materials</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">🌱</span><strong>Low Participation</strong><br>Barriers to recycling reduce environmental participation</p>
+                    <p><span class="emoji" aria-hidden="true">🌱</span><strong>Low Participation</strong><br>Barriers to recycling reduce environmental participation</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 3: Solution Overview -->
-        <div class="slide">
-            <h1 class="slide-title">✨ Our Solution</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">✨</span> Our Solution</h1>
             <div class="slide-content">
                 <p style="margin-bottom: 30px;">RecycleRadar provides an integrated platform for discovering and accessing recycling facilities.</p>
                 <div class="feature-box">
-                    <p><span class="emoji">📱</span><strong>Unified Platform</strong> - All recycling information in one accessible location</p>
+                    <p><span class="emoji" aria-hidden="true">📱</span><strong>Unified Platform</strong> - All recycling information in one accessible location</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">🗺️</span><strong>Location-Based Discovery</strong> - Find facilities near you instantly</p>
+                    <p><span class="emoji" aria-hidden="true">🗺️</span><strong>Location-Based Discovery</strong> - Find facilities near you instantly</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">🎯</span><strong>Smart Filtering</strong> - Search by material type, distance, and amenities</p>
+                    <p><span class="emoji" aria-hidden="true">🎯</span><strong>Smart Filtering</strong> - Search by material type, distance, and amenities</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">📚</span><strong>Educational Integration</strong> - Learn proper recycling practices</p>
+                    <p><span class="emoji" aria-hidden="true">📚</span><strong>Educational Integration</strong> - Learn proper recycling practices</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 4: Key Features -->
-        <div class="slide">
-            <h1 class="slide-title">🚀 Core Features</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🚀</span> Core Features</h1>
             <div class="slide-content">
                 <ul>
                     <li><strong>Geolocation Detection</strong> - Automatic user location identification</li>
@@ -223,27 +291,27 @@
                     <li><strong>Responsive Design</strong> - Perfect on mobile, tablet, and desktop</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 5: Technical Architecture -->
-        <div class="slide">
-            <h1 class="slide-title">⚙️ Technical Stack</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">⚙️</span> Technical Stack</h1>
             <div class="slide-content">
                 <div class="two-column">
                     <div>
-                        <h3 style="font-size: 1.5em; margin-bottom: 20px;">Frontend Technologies</h3>
+                        <h2 style="font-size: 1.5em; margin-bottom: 20px;">Frontend Technologies</h2>
                         <div class="feature-box">
-                            <p><strong>HTML5</strong> - Semantic structure & accessibility</p>
+                            <p><strong>HTML5</strong> - Semantic structure &amp; accessibility</p>
                         </div>
                         <div class="feature-box">
-                            <p><strong>CSS3</strong> - Responsive layouts & animations</p>
+                            <p><strong>CSS3</strong> - Responsive layouts &amp; animations</p>
                         </div>
                         <div class="feature-box">
                             <p><strong>JavaScript ES6+</strong> - Dynamic functionality</p>
                         </div>
                     </div>
                     <div>
-                        <h3 style="font-size: 1.5em; margin-bottom: 20px;">Key APIs & Tools</h3>
+                        <h2 style="font-size: 1.5em; margin-bottom: 20px;">Key APIs &amp; Tools</h2>
                         <div class="feature-box">
                             <p><strong>Geolocation API</strong> - User location detection</p>
                         </div>
@@ -256,11 +324,11 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 6: System Architecture -->
-        <div class="slide">
-            <h1 class="slide-title">🏗️ System Architecture</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🏗️</span> System Architecture</h1>
             <div class="slide-content">
                 <div class="feature-box">
                     <p><strong>Data Layer</strong><br>Recycling center database with location, materials, hours, amenities</p>
@@ -273,30 +341,28 @@
                 </div>
                 <p style="margin-top: 30px; font-size: 1.1em;">All functionality implemented client-side using modern JavaScript ES6+ patterns</p>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 7: Implementation Highlights -->
-        <div class="slide">
-            <h1 class="slide-title">💻 Code Implementation</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">💻</span> Code Implementation</h1>
             <div class="slide-content">
                 <p style="margin-bottom: 20px;">Search and Filtering Algorithm:</p>
-                <div class="code-block">
-function searchRecyclingCenters() {<br/>
-&nbsp;&nbsp;const searchTerm = document.getElementById('search').value;<br/>
-&nbsp;&nbsp;const material = document.getElementById('material').value;<br/>
-&nbsp;&nbsp;let results = centers.filter(c => {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;return c.name.includes(searchTerm) &&<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(material === '' || c.materials.includes(material));<br/>
-&nbsp;&nbsp;});<br/>
-&nbsp;&nbsp;displayResults(results);<br/>
-}
-                </div>
+                <pre class="code-block"><code>function searchRecyclingCenters() {
+  const searchTerm = document.getElementById('search').value.trim().toLowerCase();
+  const material = document.getElementById('material').value;
+  const results = recyclingCenters.filter(c =&gt; {
+    return c.name.toLowerCase().includes(searchTerm) &amp;&amp;
+           (material === '' || c.materials.includes(material));
+  });
+  displayResults(results);
+}</code></pre>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 8: Challenges & Solutions -->
-        <div class="slide">
-            <h1 class="slide-title">🛠️ Challenges Encountered</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🛠️</span> Challenges Encountered</h1>
             <div class="slide-content">
                 <div class="feature-box">
                     <p><strong>Challenge:</strong> Geolocation Accuracy<br>
@@ -315,11 +381,11 @@ function searchRecyclingCenters() {<br/>
                     <strong>Solution:</strong> Progressive disclosure pattern</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 9: Testing & Validation -->
-        <div class="slide">
-            <h1 class="slide-title">✅ Testing & Validation</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">✅</span> Testing &amp; Validation</h1>
             <div class="slide-content">
                 <div class="feature-box">
                     <p><strong>Functionality Testing</strong> - Geolocation, search, filtering, data persistence</p>
@@ -334,11 +400,11 @@ function searchRecyclingCenters() {<br/>
                     <p><strong>Accessibility Compliance</strong> - WCAG 2.1 standards, color contrast, keyboard navigation</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 10: Course Modules Applied -->
-        <div class="slide">
-            <h1 class="slide-title">📚 Syllabus Coverage</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">📚</span> Syllabus Coverage</h1>
             <div class="slide-content">
                 <ul>
                     <li><strong>HTML5 Semantic Elements</strong> - header, nav, main, section, article</li>
@@ -350,11 +416,11 @@ function searchRecyclingCenters() {<br/>
                     <li><strong>Client-Side Storage</strong> - LocalStorage persistence</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 11: Future Enhancements -->
-        <div class="slide">
-            <h1 class="slide-title">🚀 Future Roadmap</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🚀</span> Future Roadmap</h1>
             <div class="slide-content">
                 <div class="feature-box">
                     <p><strong>Backend Integration</strong> - Real-time IoT sensor data, user accounts</p>
@@ -372,31 +438,31 @@ function searchRecyclingCenters() {<br/>
                     <p><strong>Global Expansion</strong> - Multi-language support, international database</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 12: Environmental Impact -->
-        <div class="slide">
-            <h1 class="slide-title">🌱 Environmental Impact</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🌱</span> Environmental Impact</h1>
             <div class="slide-content">
                 <p style="margin-bottom: 30px; font-size: 1.2em;">RecycleRadar contributes to:</p>
                 <div class="feature-box">
-                    <p><span class="emoji">♻️</span><strong>Increased Recycling Participation</strong> - Easy facility discovery encourages participation</p>
+                    <p><span class="emoji" aria-hidden="true">♻️</span><strong>Increased Recycling Participation</strong> - Easy facility discovery encourages participation</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">🌍</span><strong>Reduced Landfill Waste</strong> - Proper material segregation improves waste management</p>
+                    <p><span class="emoji" aria-hidden="true">🌍</span><strong>Reduced Landfill Waste</strong> - Proper material segregation improves waste management</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">💚</span><strong>UN Sustainable Development Goal 12</strong> - Responsible consumption and production</p>
+                    <p><span class="emoji" aria-hidden="true">💚</span><strong>UN Sustainable Development Goal 12</strong> - Responsible consumption and production</p>
                 </div>
                 <div class="feature-box">
-                    <p><span class="emoji">📈</span><strong>Behavioral Change</strong> - Education integration promotes sustainable practices</p>
+                    <p><span class="emoji" aria-hidden="true">📈</span><strong>Behavioral Change</strong> - Education integration promotes sustainable practices</p>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 13: Conclusion -->
-        <div class="slide">
-            <h1 class="slide-title">🎯 Conclusion</h1>
+        <section class="slide">
+            <h1 class="slide-title"><span aria-hidden="true">🎯</span> Conclusion</h1>
             <div class="slide-content">
                 <p style="font-size: 1.2em; margin-bottom: 30px;">RecycleRadar successfully demonstrates:</p>
                 <ul>
@@ -407,60 +473,123 @@ function searchRecyclingCenters() {<br/>
                 </ul>
                 <p style="margin-top: 40px; font-size: 1.2em; font-weight: 600;">A practical tool promoting sustainable waste management and environmental stewardship</p>
             </div>
-        </div>
+        </section>
 
         <!-- Slide 14: Thank You -->
-        <div class="slide">
+        <section class="slide">
             <h1 class="slide-title">Thank You!</h1>
             <div class="slide-content">
                 <p style="font-size: 1.8em; margin-bottom: 30px;">Questions?</p>
                 <p style="font-size: 1.3em;">Visit: <span class="highlight">recycleradar.local</span></p>
-                <p style="font-size: 1.3em;">Contact: Department of CSE (AI&ML)</p>
-                <p style="font-size: 1.3em; margin-top: 40px; opacity: 0.8;">Institute of Aeronautical Engineering, Hyderabad</p>
+                <p style="font-size: 1.3em;">Contact: Department of CSE (AI&amp;ML)</p>
+                <p style="font-size: 1.3em; margin-top: 40px; opacity: 0.92;">Institute of Aeronautical Engineering, Hyderabad</p>
             </div>
-        </div>
+        </section>
+    </main>
+
+    <div class="slide-counter" aria-live="polite" aria-atomic="true">
+        <span class="visually-hidden">Slide </span><span id="currentSlide">1</span> / <span id="totalSlides">14</span>
     </div>
 
-    <div class="slide-counter">
-        <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
-    </div>
-
-    <div class="control-buttons">
-        <button onclick="previousSlide()">← Previous</button>
-        <button onclick="nextSlide()">Next →</button>
-    </div>
+    <nav class="control-buttons" aria-label="Slide navigation">
+        <button type="button" id="prevBtn">← Previous</button>
+        <button type="button" id="nextBtn">Next →</button>
+    </nav>
 
     <script>
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         const totalSlides = slides.length;
+        const totalSlidesEl = document.getElementById('totalSlides');
+        const currentSlideEl = document.getElementById('currentSlide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
 
-        document.getElementById('totalSlides').textContent = totalSlides;
+        if (totalSlidesEl) {
+            totalSlidesEl.textContent = String(totalSlides);
+        }
+
+        slides.forEach((slide, idx) => {
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', `Slide ${idx + 1} of ${totalSlides}`);
+        });
 
         function showSlide(n) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            slides[n].classList.add('active');
-            document.getElementById('currentSlide').textContent = n + 1;
+            if (totalSlides === 0) return;
+            const parsed = Number(n);
+            const targetIndex = Number.isFinite(parsed)
+                ? Math.max(0, Math.min(totalSlides - 1, Math.trunc(parsed)))
+                : currentSlide;
+
+            currentSlide = targetIndex;
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === currentSlide);
+            });
+            slides[currentSlide].scrollTop = 0;
+
+            if (currentSlideEl) {
+                currentSlideEl.textContent = String(currentSlide + 1);
+            }
+            if (prevBtn) {
+                prevBtn.setAttribute('aria-disabled', String(currentSlide === 0));
+            }
+            if (nextBtn) {
+                nextBtn.setAttribute('aria-disabled', String(currentSlide === totalSlides - 1));
+            }
         }
 
         function nextSlide() {
             if (currentSlide < totalSlides - 1) {
-                currentSlide++;
-                showSlide(currentSlide);
+                showSlide(currentSlide + 1);
             }
         }
 
         function previousSlide() {
             if (currentSlide > 0) {
-                currentSlide--;
-                showSlide(currentSlide);
+                showSlide(currentSlide - 1);
             }
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', previousSlide);
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', nextSlide);
+        }
+
+        function isEditableTarget(target) {
+            if (!target || typeof target !== 'object') return false;
+            const tag = typeof target.tagName === 'string' ? target.tagName.toUpperCase() : '';
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(target.isContentEditable);
+        }
+
+        function isInteractiveTarget(target) {
+            if (!target || typeof target !== 'object') return false;
+            const tag = typeof target.tagName === 'string' ? target.tagName.toUpperCase() : '';
+            return tag === 'BUTTON' || tag === 'A';
         }
 
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight') nextSlide();
-            if (e.key === 'ArrowLeft') previousSlide();
+            if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            if (isEditableTarget(e.target)) return;
+
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+                e.preventDefault();
+                previousSlide();
+            } else if (e.key === ' ' && !isInteractiveTarget(e.target)) {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                showSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                showSlide(totalSlides - 1);
+            }
         });
 
         // Initialize
