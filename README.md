@@ -4,7 +4,7 @@
 
 ## Overview
 
-RecycleRadar demonstrates a browser workflow for searching and filtering recycling facilities by name, material type, and a predefined distance value.
+RecycleRadar demonstrates a browser workflow for searching and filtering recycling facilities by name, material type, amenities, and a predefined distance value.
 
 The current application uses **sample data only**. It does not connect to a live municipal recycling database, maps provider, or real location service.
 
@@ -42,7 +42,7 @@ Then open:
 http://localhost:8000/RecycleRadar.html
 ```
 
-You can also open the accompanying presentation deck (`RecycleRadar-PPT.html`), which supports arrow keys, `PageUp`/`PageDown`, `Space`, `Home`, and `End` navigation.
+You can also open the accompanying presentation deck (`RecycleRadar-PPT.html`, or `http://localhost:8000/RecycleRadar-PPT.html` when served locally), which supports arrow keys, `PageUp`/`PageDown`, `Space`, `Home`, and `End` navigation and links back to `RecycleRadar.html`.
 
 ## Verification
 

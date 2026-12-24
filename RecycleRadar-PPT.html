@@ -148,7 +148,8 @@
             box-shadow: none;
         }
 
-        button:focus-visible {
+        button:focus-visible,
+        a:focus-visible {
             outline: 3px solid #fde047;
             outline-offset: 3px;
         }
@@ -181,9 +182,20 @@
         }
 
         .highlight {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.3);
             padding: 3px 8px;
             border-radius: 4px;
+        }
+
+        a.highlight {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: background-color 0.2s;
+        }
+
+        a.highlight:hover {
+            background: rgba(0, 0, 0, 0.45);
         }
 
         .emoji {
@@ -219,7 +231,8 @@
                 animation: none;
             }
 
-            button {
+            button,
+            a.highlight {
                 transition: none;
             }
         }
@@ -480,7 +493,7 @@
             <h1 class="slide-title">Thank You!</h1>
             <div class="slide-content">
                 <p style="font-size: 1.8em; margin-bottom: 30px;">Questions?</p>
-                <p style="font-size: 1.3em;">Visit: <span class="highlight">recycleradar.local</span></p>
+                <p style="font-size: 1.3em;">Visit: <a class="highlight" href="RecycleRadar.html">RecycleRadar.html</a></p>
                 <p style="font-size: 1.3em;">Contact: Department of CSE (AI&amp;ML)</p>
                 <p style="font-size: 1.3em; margin-top: 40px; opacity: 0.92;">Institute of Aeronautical Engineering, Hyderabad</p>
             </div>

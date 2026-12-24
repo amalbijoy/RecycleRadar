@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -361,6 +361,24 @@ test('HTML markup integrity and accessibility invariants', () => {
     assert.equal(/onclick=/i.test(pptHtml), false);
 });
 
+test('RecycleRadar-PPT links to RecycleRadar.html without dead placeholders', () => {
+    assert.equal(
+        /recycleradar\.local/i.test(pptHtml),
+        false,
+        'RecycleRadar-PPT.html must not contain the dead recycleradar.local placeholder'
+    );
+    assert.match(
+        pptHtml,
+        /<a\b[^>]*href="RecycleRadar\.html"[^>]*>RecycleRadar\.html<\/a>/,
+        'RecycleRadar-PPT.html must link to RecycleRadar.html'
+    );
+    assert.equal(
+        existsSync(join(repoRoot, 'RecycleRadar.html')),
+        true,
+        'Linked RecycleRadar.html target must exist'
+    );
+});
+
 test('RecycleRadar displayLocationStatus inserts once safely', () => {
     const h = createRecycleRadarHarness();
     assert.equal(h.controls.querySelectorAll('.location-status').length, 1);
@@ -533,8 +551,9 @@ test('RecycleRadar-PPT keyboard navigation handles deck keys and ignores modifie
     assert.equal(p.document.dispatchKey(' ').defaultPrevented, true);
     assert.equal(p.currentSlide.textContent, '4');
 
-    // Space on a button must not hijack native button activation
+    // Space on a button or link must not hijack native activation
     assert.equal(p.document.dispatchKey(' ', { target: { tagName: 'BUTTON' } }).defaultPrevented, false);
+    assert.equal(p.document.dispatchKey(' ', { target: { tagName: 'A' } }).defaultPrevented, false);
     assert.equal(p.currentSlide.textContent, '4');
 
     // Browser shortcuts with modifiers must be ignored
