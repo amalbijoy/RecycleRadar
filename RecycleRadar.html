@@ -770,7 +770,10 @@
                 card.className = 'result-card';
                 card.dataset.centerId = String(center.id);
                 card.setAttribute('aria-controls', 'infoPanel');
-                card.setAttribute('aria-pressed', String(selectedCenterId === center.id));
+                const selected = selectedCenterId === center.id;
+                card.setAttribute('aria-pressed', String(selected));
+                // A new search replaces every card, including the original focus target.
+                if (selected) lastTriggerButton = card;
                 card.addEventListener('click', () => showCenterDetails(center.id, card));
 
                 const title = document.createElement('div');
@@ -909,6 +912,7 @@
             if (restoreFocus && lastTriggerButton && lastTriggerButton.isConnected && typeof lastTriggerButton.focus === 'function') {
                 lastTriggerButton.focus();
             }
+            lastTriggerButton = null;
         }
 
         function getMaterialEmoji(material) {
