@@ -433,6 +433,29 @@ test('RecycleRadar filters by amenities, trimmed case-insensitive name, material
     assert.match(h.resultCount.textContent, /No recycling centers found/);
 });
 
+test('RecycleRadar restores focus to the selected card after the results are rebuilt', () => {
+    for (const closeWithEscape of [true, false]) {
+        const h = createRecycleRadarHarness();
+        h.context.searchRecyclingCenters();
+        const original = h.results.children[1];
+        original.dispatch('click');
+        h.radius.value = '50';
+        h.filterForm.dispatch('submit');
+        original.isConnected = false;
+        const replacement = h.results.children.find(
+            card => card.dataset.centerId === original.dataset.centerId
+        );
+        assert.notEqual(replacement, original);
+        assert.equal(replacement.getAttribute('aria-pressed'), 'true');
+        if (closeWithEscape) h.infoPanel.dispatch('keydown', { key: 'Escape' });
+        else h.closePanelBtn.dispatch('click');
+        assert.equal(h.infoPanel.hidden, true);
+        assert.equal(replacement.focused, true);
+        assert.equal(original.focused, false);
+        assert.equal(replacement.getAttribute('aria-pressed'), 'false');
+    }
+});
+
 test('RecycleRadar validates invalid radius and clears stale details panel', () => {
     const h = createRecycleRadarHarness();
     h.context.searchRecyclingCenters();
